@@ -3,6 +3,7 @@ name = "tinyasr-dictate"
 version = "0.1.0"
 edition = "2024"
 license = "Apache-2.0"
+repository = "https://github.com/hujanpanada/tinyasr-dictate-N4120"
 description = "Zero-extra-dependency Windows push-to-talk voice dictation app powered by tinyasr"
 
 [[bin]]

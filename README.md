@@ -1,12 +1,17 @@
 # tinyasr-dictate
 
-Zero-extra-dependency Windows push-to-talk voice dictation app built on top of [`tinyasr`](../tinyasr) (patched with native SSSE3/SSE2 SIMD for non-AVX x86-64 CPUs such as Intel Celeron N4120).
+Zero-extra-dependency Windows push-to-talk voice dictation app built on top of [`tinyasr-N4120`](https://github.com/hujanpanada/tinyasr-N4120) (fork of `tinyasr` patched with native SSSE3/SSE2 SIMD for non-AVX x86-64 CPUs such as Intel Celeron N4120).
 
 Uses only Win32 system DLLs via direct `extern "system"` FFI (`winmm.dll`, `user32.dll`, `kernel32.dll`) — no external crates.io dependencies.
 
-## Build
+## Clone & Build
+
+`Cargo.toml` references `tinyasr = { path = "../tinyasr" }`, so clone the fork into a sibling directory named `tinyasr`:
 
 ```powershell
+git clone https://github.com/hujanpanada/tinyasr-N4120.git tinyasr
+git clone https://github.com/hujanpanada/tinyasr-dictate-N4120.git tinyasr-dictate
+cd tinyasr-dictate
 cargo build --release
 ```
 
