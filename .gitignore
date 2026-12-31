@@ -1,2 +1,11 @@
 /target
 models/
+test_data/
+.env*
+*.db
+*.sqlite*
+.DS_Store
+Thumbs.db
+*.tzf
+*.onnx
+*.wav
