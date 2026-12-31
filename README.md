@@ -1,15 +1,23 @@
 # tinyasr-dictate
 
-Zero-extra-dependency Windows push-to-talk voice dictation app built on top of [`tinyasr-N4120`](https://github.com/hujanpanada/tinyasr-N4120) (fork of `tinyasr` patched with native SSSE3/SSE2 SIMD for non-AVX x86-64 CPUs such as Intel Celeron N4120).
+> **Unofficial personal project / disclaimer:** `tinyasr-dictate-N4120` is an unofficial personal hobby wrapper for local Windows push-to-talk dictation on an Intel Celeron N4120. It is **not affiliated with, endorsed by, or official from Telegram, `TelegramMessenger/TinyASR`, Dmytro Karaush (`dkaraush`), or Silero**.
+>
+> Full credit for the ASR engine and models belongs to [`dkaraush/tinyasr`](https://github.com/dkaraush/tinyasr) (Dmytro Karaush, Apache-2.0) and [`TelegramMessenger/TinyASR`](https://huggingface.co/TelegramMessenger/TinyASR) (Apache-2.0), and for voice activity detection to [`snakers4/silero-vad`](https://github.com/snakers4/silero-vad) (MIT). **No model weights (`.tzf`) or VAD binaries (`.onnx`) are bundled or redistributed in this repository.** See [`NOTICE`](NOTICE) and [`LICENSE`](LICENSE).
+
+Zero-extra-dependency Windows push-to-talk voice dictation app built on top of [`tinyasr`](https://github.com/dkaraush/tinyasr) (using the unofficial [`tinyasr-N4120`](https://github.com/hujanpanada/tinyasr-N4120) fork for native SSSE3/SSE2 SIMD on non-AVX x86-64 CPUs such as Intel Celeron N4120).
 
 Uses only Win32 system DLLs via direct `extern "system"` FFI (`winmm.dll`, `user32.dll`, `kernel32.dll`) — no external crates.io dependencies.
 
 ## Clone & Build
 
-`Cargo.toml` references `tinyasr = { path = "../tinyasr" }`, so clone the fork into a sibling directory named `tinyasr`:
+`Cargo.toml` references `tinyasr = { path = "../tinyasr" }`, so clone either the unofficial SSSE3 fork (needed for non-AVX CPUs like Celeron N4120) or upstream [`dkaraush/tinyasr`](https://github.com/dkaraush/tinyasr) (for AVX+ CPUs) into a sibling directory named `tinyasr`, respecting its Apache-2.0 license:
 
 ```powershell
+# For non-AVX CPUs (Celeron N4120 / SSSE3):
 git clone https://github.com/hujanpanada/tinyasr-N4120.git tinyasr
+# Or for AVX+ CPUs (original upstream):
+# git clone https://github.com/dkaraush/tinyasr.git tinyasr
+
 git clone https://github.com/hujanpanada/tinyasr-dictate-N4120.git tinyasr-dictate
 cd tinyasr-dictate
 cargo build --release

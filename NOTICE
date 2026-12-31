@@ -1,0 +1,24 @@
+tinyasr-dictate-N4120
+Apache License 2.0
+
+This repository contains ONLY the unofficial personal Windows push-to-talk
+wrapper files: `src/main.rs`, `src/config.rs`, and `src/win32.rs`.
+It is NOT affiliated with, endorsed by, or official from Telegram,
+TelegramMessenger/TinyASR, Dmytro Karaush (dkaraush), or Silero.
+
+Third-Party & Upstream Attributions (NOT bundled or redistributed here):
+
+1. tinyasr (linked at build time via sibling path `../tinyasr`)
+   Original author: Dmytro Karaush (dkaraush)
+   Upstream repo:   https://github.com/dkaraush/tinyasr
+   Models:          https://huggingface.co/TelegramMessenger/TinyASR
+   License:         Apache License 2.0
+   Personal non-AVX fork used for Celeron N4120 builds:
+                    https://github.com/hujanpanada/tinyasr-N4120
+
+2. Silero VAD (`silero_vad.onnx`, downloaded separately by the user)
+   Upstream repo:   https://github.com/snakers4/silero-vad
+   License:         MIT License
+
+All trademarks, copyrights, and licenses of upstream projects remain with
+their respective original owners.
